@@ -1,0 +1,13 @@
+import type { IOrder } from "./IOrder.ts"
+
+const url = "http://localhost:5027/api/orders";
+
+export const orderAPI = {
+  list(status?: string): Promise<IOrder[]> {
+    const query = status ? `?status=${status}` : "";
+    return fetch(`${url}${query}`).then((response) => response.json());
+  },
+  delete(id: number) {
+    return fetch(`${url}/${id}`, { method: "DELETE" });
+  },
+};

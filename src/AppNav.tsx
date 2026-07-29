@@ -1,0 +1,68 @@
+import Nav from "react-bootstrap/Nav";
+import { Link, useLocation } from "react-router-dom";
+
+function AppNav() {
+  const location = useLocation();
+
+  return (
+    <Nav
+      variant="pills"
+      defaultActiveKey={location.pathname}
+      as="ul"
+      className="d-flex flex-column flex-shrink-0 p-3 bg-body-tertiary border-end min-vh-100 position-sticky"
+      style={{ width: 280 }}
+    >
+      <Nav.Item as="li" className="text-secondary fw-bold mb-2">
+        Serve
+      </Nav.Item>
+      <Nav.Item as="li">
+        <Nav.Link eventKey="/orders" as={Link} to="/orders">
+          <svg
+            className="bi pe-none me-2"
+            width={16}
+            height={16}
+            fill="currentColor"
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+          >
+            <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .49.402L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L1.61 2H.5A.5.5 0 0 1 0 1.5ZM4.102 4l1.313 7h7.17l1.313-7H4.102ZM5 12.5A1.5 1.5 0 1 0 5 15a1.5 1.5 0 0 0 0-2.5Zm7 0A1.5 1.5 0 1 0 12 15a1.5 1.5 0 0 0 0-2.5Z" />
+          </svg>
+          Orders
+        </Nav.Link>
+      </Nav.Item>
+      <Nav.Item as="li">
+        <Nav.Link eventKey="/menuitems" as={Link} to="/menuitems">
+          <svg
+            className="bi pe-none me-2"
+            width={16}
+            height={16}
+            fill="currentColor"
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+          >
+            <path d="M5 8.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5Zm0-2a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5Zm0 4a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5Z" />
+            <path d="M3 0h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Zm8 1H3a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1Z" />
+          </svg>
+          Menu
+        </Nav.Link>
+      </Nav.Item>
+      <Nav.Item as="li">
+        <Nav.Link eventKey="/staff" as={Link} to="/staff">
+          <svg
+            className="bi pe-none me-2"
+            width={16}
+            height={16}
+            fill="currentColor"
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+          >
+            <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 1c-2.355 0-4.5 1.5-4.5 3.5V14h9v-1.5C12.5 10.5 10.355 9 8 9Z" />
+          </svg>
+          Staff
+        </Nav.Link>
+      </Nav.Item>
+    </Nav>
+  );
+}
+
+export default AppNav;

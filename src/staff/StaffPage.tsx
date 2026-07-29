@@ -1,0 +1,60 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import type { IStaff } from "./IStaff";
+import StaffCard from "./StaffCard.tsx";
+import StaffCardSkeleton from "./StaffCardSkeleton.tsx";
+import { staffAPI } from "./StaffAPI";
+
+function StaffPage() {
+  const [staff, setStaff] = useState<IStaff[]>([]);
+  const [loading, setLoading] = useState(false);
+  const staffCardSkeletons = Array.from(Array(12), (_value, index) => (
+    <StaffCardSkeleton key={index} />
+  ));
+
+  async function loadStaff() {
+    setLoading(true);
+
+    try {
+      const data = await staffAPI.list();
+      setStaff(data);
+    } catch (error: any) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    loadStaff();
+  }, []);
+
+  function removeStaff(staffMember: IStaff) {
+    setStaff((previousStaff) =>
+      previousStaff.filter((member) => member.id !== staffMember.id),
+    );
+  }
+
+  return (
+    <section className="content container-fluid mx-5 my-2 py-4">
+      <div className="d-flex align-items-center justify-content-between pb-4 mb-4 border-bottom border-2">
+        <h2 className="mb-0">Staff</h2>
+        <Link to="/staff/create" className="btn btn-outline-primary">
+          Add Staff
+        </Link>
+      </div>
+      <section className="list d-flex flex-row flex-wrap gap-5 p-4">
+        {loading && staffCardSkeletons}
+        {staff.map((staffMember) => (
+          <StaffCard
+            key={staffMember.id}
+            staff={staffMember}
+            onRemove={removeStaff}
+          />
+        ))}
+      </section>
+    </section>
+  );
+}
+
+export default StaffPage;
