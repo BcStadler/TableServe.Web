@@ -1,0 +1,75 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import type { ICategory } from "./ICategory";
+import CategoryCard from "./CategoryCard";
+import CategoryCardSkeleton from "./CategoryCardSkeleton";
+import { categoryAPI } from "./CategoryAPI";
+
+function CategoriesPage() {
+  const [categories, setCategories] = useState<ICategory[]>([]);
+  const [loading, setLoading] = useState(false);
+  const categoryCardSkeletons = Array.from({ length: 12 }, (_value, index) => (
+    <CategoryCardSkeleton key={index} />
+  ));
+
+  async function loadCategories() {
+    setLoading(true);
+    try {
+      const data = await categoryAPI.list();
+      setCategories(data);
+    } catch (error: any) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function removeCategory(categoryToRemove: ICategory) {
+    setCategories((previousCategories) =>
+      previousCategories.filter(
+        (category) => category.id !== categoryToRemove.id,
+      ),
+    );
+  }
+
+  useEffect(() => {
+    loadCategories();
+  }, []);
+
+  return (
+    <section className="content container-fluid mx-5 my-2 py-4">
+      <div className="d-flex align-items-center justify-content-between pb-4 mb-4 border-bottom border-2">
+        <h2 className="mb-0">Categories</h2>
+        <Link
+          to="/categories/create"
+          className="btn btn-primary d-inline-flex align-items-center justify-content-center"
+          style={{ backgroundColor: "#FF7A00", borderColor: "#FF7A00" }}
+        >
+          <svg
+            className="bi pe-none me-2"
+            width={16}
+            height={16}
+            viewBox="0 0 16 16"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M8 1a.5.5 0 0 1 .5.5v6h6a.5.5 0 0 1 0 1h-6v6a.5.5 0 0 1-1 0v-6h-6a.5.5 0 0 1 0-1h6v-6A.5.5 0 0 1 8 1Z" />
+          </svg>
+          Add Category
+        </Link>
+      </div>
+      <section className="list d-flex flex-row flex-wrap gap-5 p-4">
+        {loading && categoryCardSkeletons}
+        {categories.map((category) => (
+          <CategoryCard
+            key={category.id}
+            category={category}
+            onRemove={removeCategory}
+          />
+        ))}
+      </section>
+    </section>
+  );
+}
+
+export default CategoriesPage;

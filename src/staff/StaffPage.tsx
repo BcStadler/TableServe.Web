@@ -39,7 +39,21 @@ function StaffPage() {
     <section className="content container-fluid mx-5 my-2 py-4">
       <div className="d-flex align-items-center justify-content-between pb-4 mb-4 border-bottom border-2">
         <h2 className="mb-0">Staff</h2>
-        <Link to="/staff/create" className="btn btn-outline-primary">
+        <Link
+          to="/staff/create"
+          className="btn btn-primary d-inline-flex align-items-center justify-content-center"
+          style={{ backgroundColor: "#FF7A00", borderColor: "#FF7A00" }}
+        >
+          <svg
+            className="bi pe-none me-2"
+            width={16}
+            height={16}
+            viewBox="0 0 16 16"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M8 1a.5.5 0 0 1 .5.5v6h6a.5.5 0 0 1 0 1h-6v6a.5.5 0 0 1-1 0v-6h-6a.5.5 0 0 1 0-1h6v-6A.5.5 0 0 1 8 1Z" />
+          </svg>
           Add Staff
         </Link>
       </div>
