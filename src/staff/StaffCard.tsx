@@ -18,16 +18,10 @@ function StaffCard({ staff, onRemove }: IStaffCardProps) {
           aria-label={`Open actions for ${staff.firstName} ${staff.lastName}`}
           style={{ textDecoration: "none" }}
         >
-          <svg
-            className="bi pe-none"
-            width={20}
-            height={20}
-            viewBox="0 0 16 16"
-            fill="currentColor"
+          <i
+            className="bi bi-three-dots-vertical pe-none fs-5"
             aria-hidden="true"
-          >
-            <path d="M8 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm0-4.5A1.5 1.5 0 1 1 8 4.5a1.5 1.5 0 0 1 0 3Zm0-4.5A1.5 1.5 0 1 1 8 0a1.5 1.5 0 0 1 0 3Z" />
-          </svg>
+          />
         </Dropdown.Toggle>
         <Dropdown.Menu>
           <Dropdown.Item as={Link} to={`/staff/edit/${staff.id}`}>
