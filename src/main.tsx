@@ -9,6 +9,8 @@ import MenuItemEditPage from "./menuItems/MenuItemEditPage";
 import MenuItemsPage from "./menuItems/MenuItemsPage";
 import OrdersPage from "./Orders/OrdersPage.tsx";
 import OrderDetailPage from "./Orders/OrderDetailPage";
+import OrderItemCreatePage from "./orderItems/OrderItemCreatePage";
+import OrderItemEditPage from "./orderItems/OrderItemEditPage";
 import CategoriesPage from "./Categories/CategoriesPage";
 import CategoryDetailPage from "./Categories/CategoryDetailPage";
 import StaffCreatePage from "./staff/StaffCreatePage";
@@ -26,6 +28,14 @@ const router = createBrowserRouter([
       { path: "menuitems/edit/:id", element: <MenuItemEditPage /> },
       { path: "orders", element: <OrdersPage /> },
       { path: "orders/detail/:id", element: <OrderDetailPage /> },
+      {
+        path: "orders/detail/:id/orderitem/create",
+        element: <OrderItemCreatePage />,
+      },
+      {
+        path: "orders/detail/:id/orderitem/edit/:itemId",
+        element: <OrderItemEditPage />,
+      },
       { path: "categories", element: <CategoriesPage /> },
       { path: "categories/detail/:id", element: <CategoryDetailPage /> },
       { path: "staff", element: <StaffPage /> },

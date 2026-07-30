@@ -1,4 +1,5 @@
 import { IStaff } from "../staff/IStaff";
+import type { IOrderItem } from "../orderItems/IOrderItem";
 
 export class IOrder {
   id?: number;
@@ -11,6 +12,7 @@ export class IOrder {
   staff?: IStaff;
   staffName?: string;
   cancellationReason?: string;
+  orderItems?: IOrderItem[];
 
   constructor(
     status = "",
@@ -23,6 +25,7 @@ export class IOrder {
     staff?: IStaff,
     staffName?: string,
     cancellationReason?: string,
+    orderItems?: IOrderItem[],
   ) {
     this.id = id;
     this.tableNumber = tableNumber;
@@ -34,5 +37,6 @@ export class IOrder {
     this.staff = staff;
     this.staffName = staffName;
     this.cancellationReason = cancellationReason;
+    this.orderItems = orderItems;
   }
 }
