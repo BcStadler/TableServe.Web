@@ -1,4 +1,4 @@
-import type { IStaff } from "./IStaff";
+import { IStaff } from "./IStaff";
 import Dropdown from "react-bootstrap/Dropdown";
 import { Link } from "react-router-dom";
 import { formatPhoneNumber } from "../utility/formatUtilities";

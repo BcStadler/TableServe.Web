@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import type { IStaff } from "./IStaff";
+import { IStaff } from "./IStaff";
 import StaffCard from "./StaffCard.tsx";
 import StaffCardSkeleton from "./StaffCardSkeleton.tsx";
 import { staffAPI } from "./StaffAPI";

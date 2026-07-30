@@ -20,6 +20,7 @@ const router = createBrowserRouter([
     element: <Layout />,
     errorElement: <ErrorPage />,
     children: [
+      { index: true, element: <OrdersPage /> },
       { path: "menuitems", element: <MenuItemsPage /> },
       { path: "menuitems/create", element: <MenuItemCreatePage /> },
       { path: "menuitems/edit/:id", element: <MenuItemEditPage /> },

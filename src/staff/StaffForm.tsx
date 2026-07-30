@@ -1,7 +1,7 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import toast from "react-hot-toast";
-import type { IStaff } from "./IStaff";
+import { IStaff } from "./IStaff";
 import { staffAPI } from "./StaffAPI";
 
 const emptyStaff: IStaff = {

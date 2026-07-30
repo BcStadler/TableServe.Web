@@ -1,8 +1,8 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useState } from "react";
-import type { IMenuItem } from "./IMenuItem";
-import type { ICategory } from "../Categories/ICategory";
+import { IMenuItem } from "./IMenuItem";
+import { ICategory } from "../Categories/ICategory";
 import { menuItemAPI } from "./MenuItemAPI";
 import { categoryAPI } from "../Categories/CategoryAPI";
 import toast from "react-hot-toast";

@@ -3,9 +3,9 @@ import { Modal } from "react-bootstrap";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useParams } from "react-router-dom";
 import toast from "react-hot-toast";
-import type { IOrder } from "./IOrder";
+import { IOrder } from "./IOrder";
 import { orderAPI } from "./OrderAPI";
-import OrderHeader from "./OrderHeader.tsx";
+import OrderHeader from "./OrderHeader";
 
 interface ICancelForm {
   cancellationReason: string | undefined;

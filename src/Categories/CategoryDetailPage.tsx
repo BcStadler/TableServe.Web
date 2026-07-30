@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import toast from "react-hot-toast";
-import type { ICategory } from "./ICategory";
+import { ICategory } from "./ICategory";
 import { categoryAPI } from "./CategoryAPI";
 
 function CategoryDetailPage() {

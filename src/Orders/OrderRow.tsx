@@ -1,6 +1,6 @@
 import Dropdown from "react-bootstrap/Dropdown";
 import { Link } from "react-router-dom";
-import type { IOrder } from "./IOrder";
+import { IOrder } from "./IOrder";
 import { orderAPI } from "./OrderAPI";
 import { getTextBackgroundByStatus } from "../utility/formatUtilities";
 

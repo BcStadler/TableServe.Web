@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import type { IMenuItem } from "./IMenuItem";
+import { IMenuItem } from "./IMenuItem";
 import MenuItemCard from "./MenuItemCard";
 import MenuItemCardSkeleton from "./MenuItemCardSkeleton.tsx";
 import { menuItemAPI } from "./MenuItemAPI";

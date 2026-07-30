@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import type { ICategory } from "./ICategory";
+import { ICategory } from "./ICategory";
 import CategoryCard from "./CategoryCard";
 import CategoryCardSkeleton from "./CategoryCardSkeleton";
 import { categoryAPI } from "./CategoryAPI";

@@ -1,4 +1,4 @@
-import type { ICategory } from "./ICategory";
+import { ICategory } from "./ICategory";
 
 const url = "http://localhost:5027/api/categories";
 

@@ -1,4 +1,4 @@
-import type { IOrder } from "./IOrder";
+import { IOrder } from "./IOrder";
 import { getTextBackgroundByStatus } from "../utility/formatUtilities";
 
 interface IOrderHeaderProps {

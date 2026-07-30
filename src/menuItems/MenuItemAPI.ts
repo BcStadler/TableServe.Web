@@ -1,4 +1,4 @@
-import type { IMenuItem } from "./IMenuItem";
+import { IMenuItem } from "./IMenuItem";
 
 const url = "http://localhost:5027/api/menuitems";
 

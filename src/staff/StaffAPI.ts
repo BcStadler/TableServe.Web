@@ -1,4 +1,4 @@
-import type { IStaff } from "./IStaff";
+import { IStaff } from "./IStaff";
 
 const url = "http://localhost:5027/api/staff";
 
