@@ -10,4 +10,5 @@ export interface IOrder {
   staffId?: number;
   staff?: IStaff;
   staffName?: string;
+  cancellationReason?: string;
 }
