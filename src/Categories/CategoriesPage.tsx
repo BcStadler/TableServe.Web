@@ -12,18 +12,6 @@ function CategoriesPage() {
     <CategoryCardSkeleton key={index} />
   ));
 
-  async function loadCategories() {
-    setLoading(true);
-    try {
-      const data = await categoryAPI.list();
-      setCategories(data);
-    } catch (error: any) {
-      console.error(error);
-    } finally {
-      setLoading(false);
-    }
-  }
-
   function removeCategory(categoryToRemove: ICategory) {
     setCategories((previousCategories) =>
       previousCategories.filter(
@@ -33,7 +21,29 @@ function CategoriesPage() {
   }
 
   useEffect(() => {
-    loadCategories();
+    let active = true;
+
+    const loadCategories = async () => {
+      setLoading(true);
+      try {
+        const data = await categoryAPI.list();
+        if (active) {
+          setCategories(data);
+        }
+      } catch (error) {
+        console.error(error);
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    };
+
+    void loadCategories();
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (

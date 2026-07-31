@@ -11,9 +11,14 @@ import { IOrderItem } from "../orderItems/IOrderItem";
 import { orderItemAPI } from "../orderItems/OrderItemAPI";
 import { formatCurrency } from "../utility/formatUtilities";
 
-
 interface ICancelForm {
   cancellationReason: string | undefined;
+}
+
+function getErrorMessage(error: unknown) {
+  return error instanceof Error
+    ? error.message
+    : "An unexpected error occurred.";
 }
 
 function OrderDetailPage() {
@@ -44,16 +49,17 @@ function OrderDetailPage() {
     defaultValues: async () => ({ cancellationReason: undefined }),
   });
 
-  async function loadOrder() {
+  const loadOrder = async () => {
     setLoading(true);
     try {
-      setOrder(await orderAPI.find(Number(id)));
-    } catch (error: any) {
-      toast.error(error.message);
+      const fetchedOrder = await orderAPI.find(Number(id));
+      setOrder(fetchedOrder);
+    } catch (error) {
+      toast.error(getErrorMessage(error));
     } finally {
       setLoading(false);
     }
-  }
+  };
 
   async function startPreparing() {
     if (!order?.id) return;
@@ -63,8 +69,8 @@ function OrderDetailPage() {
       await orderAPI.startPreparing(order.id);
       toast.success("Successfully saved.");
       await loadOrder();
-    } catch (error: any) {
-      toast.error(error.message);
+    } catch (error) {
+      toast.error(getErrorMessage(error));
     } finally {
       setLoading(false);
     }
@@ -78,8 +84,8 @@ function OrderDetailPage() {
       await orderAPI.markReady(order.id);
       toast.success("Successfully saved.");
       await loadOrder();
-    } catch (error: any) {
-      toast.error(error.message);
+    } catch (error) {
+      toast.error(getErrorMessage(error));
     } finally {
       setLoading(false);
     }
@@ -93,8 +99,8 @@ function OrderDetailPage() {
       await orderAPI.markServed(order.id);
       toast.success("Successfully saved.");
       await loadOrder();
-    } catch (error: any) {
-      toast.error(error.message);
+    } catch (error) {
+      toast.error(getErrorMessage(error));
     } finally {
       setLoading(false);
     }
@@ -107,8 +113,8 @@ function OrderDetailPage() {
       await orderAPI.cancel(order.id, form.cancellationReason);
       setIsCancelOpen(false);
       await loadOrder();
-    } catch (error: any) {
-      toast.error(error.message);
+    } catch (error) {
+      toast.error(getErrorMessage(error));
     }
   };
 
@@ -120,14 +126,14 @@ function OrderDetailPage() {
       setOrderItemToDelete(undefined);
       toast.success("Successfully deleted.");
       await loadOrder();
-    } catch (error: any) {
-      toast.error(error.message);
+    } catch (error) {
+      toast.error(getErrorMessage(error));
     }
   }
 
   useEffect(() => {
-    loadOrder();
-  }, []);
+    void loadOrder();
+  }, [id]);
 
   return (
     <section className="content container-fluid mx-5 my-2 py-4">
@@ -195,26 +201,23 @@ function OrderDetailPage() {
       <div className="d-flex justify-content-between pb-4 mb-4 border-bottom border-2">
         <h2>Order</h2>
         <div className="d-flex justify-content-end gap-2">
-          {order?.id && (
-            <Link
-              to={`/orders/detail/${order.id}/orderitem/create`}
-              className="btn btn-outline-primary"
-            >
-              Add Order Item
-            </Link>
-          )}
           {normalizedStatus === "PLACED" && (
-            <button className="btn btn-primary" onClick={startPreparing}>
-              Start Preparing
-            </button>
+            <>
+              <button className="btn btn-outline-danger" onClick={openCancel}>
+                Cancel Order
+              </button>
+              <button className="btn btn-primary" onClick={startPreparing}>
+                Start Preparing
+              </button>
+            </>
           )}
           {normalizedStatus === "PREPARING" && (
             <>
-              <button className="btn btn-primary" onClick={markReady}>
-                Mark Ready
-              </button>
               <button className="btn btn-outline-danger" onClick={openCancel}>
                 Cancel Order
+              </button>
+              <button className="btn btn-primary" onClick={markReady}>
+                Mark Ready
               </button>
             </>
           )}

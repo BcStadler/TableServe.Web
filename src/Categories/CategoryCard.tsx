@@ -1,7 +1,9 @@
 import Dropdown from "react-bootstrap/Dropdown";
 import { Link } from "react-router-dom";
-import { ICategory } from "./ICategory";
+import { ICategory } from "./ICategory"
 import { categoryAPI } from "./CategoryAPI";
+
+
 
 interface ICategoryCardProps {
   category: ICategory;

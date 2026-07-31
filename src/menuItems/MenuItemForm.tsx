@@ -2,9 +2,9 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { useState } from "react";
 import { IMenuItem } from "./IMenuItem";
-import { ICategory } from "../Categories/ICategory";
+import { ICategory } from "../categories/ICategory";
 import { menuItemAPI } from "./MenuItemAPI";
-import { categoryAPI } from "../Categories/CategoryAPI";
+import { categoryAPI } from "../categories/CategoryAPI";
 import toast from "react-hot-toast";
 
 const emptyMenuItem: IMenuItem = {
@@ -47,8 +47,12 @@ function MenuItemForm() {
       } else {
         await menuItemAPI.put(menuItem);
       }
-    } catch (error: any) {
-      toast.error(error.message, { duration: 6000 });
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : "An unexpected error occurred.";
+      toast.error(message, { duration: 6000 });
       return;
     }
 

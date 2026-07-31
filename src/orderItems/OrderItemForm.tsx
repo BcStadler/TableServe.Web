@@ -9,7 +9,7 @@ import { orderItemAPI } from "./OrderItemAPI";
 import { formatCurrency } from "../utility/formatUtilities";
 
 function OrderItemForm() {
-  let { itemId, id } = useParams<{ itemId: string; id: string }>();
+  const { itemId, id } = useParams<{ itemId: string; id: string }>();
   const navigate = useNavigate();
   const [menuItems, setMenuItems] = useState<IMenuItem[]>([]);
   const [selectedMenuItem, setSelectedMenuItem] = useState<
@@ -18,7 +18,7 @@ function OrderItemForm() {
   const orderItemId = Number(itemId);
   const orderId = Number(id);
 
-  let emptyOrderItem: IOrderItem = {
+  const emptyOrderItem: IOrderItem = {
     id: undefined,
     quantity: 0,
     notes: undefined,
@@ -48,11 +48,11 @@ function OrderItemForm() {
     },
   });
 
-  let menuItemId = watch("menuItemId");
-  let quantity = watch("quantity");
+  const menuItemId = watch("menuItemId");
+  const quantity = watch("quantity");
 
   useEffect(() => {
-    let currentMenuItem = menuItems.find(
+    const currentMenuItem = menuItems.find(
       (menuItem) => menuItem?.id === menuItemId,
     );
     setSelectedMenuItem(currentMenuItem);
@@ -68,8 +68,12 @@ function OrderItemForm() {
       } else {
         await orderItemAPI.put(orderItem);
       }
-    } catch (error: any) {
-      toast.error(error.message, { duration: 6000 });
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : "An unexpected error occurred.";
+      toast.error(message, { duration: 6000 });
       return;
     }
 

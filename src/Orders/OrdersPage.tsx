@@ -10,16 +10,6 @@ function OrdersPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedStatus = searchParams.get("status") ?? "";
 
-  async function loadOrders(status?: string) {
-    setLoading(true);
-    try {
-      const data = await orderAPI.list(status);
-      setOrders(data);
-    } finally {
-      setLoading(false);
-    }
-  }
-
   function removeOrder(order: IOrder) {
     setOrders((previousOrders) =>
       previousOrders.filter((o) => o.id !== order.id),
@@ -37,7 +27,27 @@ function OrdersPage() {
   }
 
   useEffect(() => {
+    let active = true;
+
+    const loadOrders = async (status?: string) => {
+      setLoading(true);
+      try {
+        const data = await orderAPI.list(status);
+        if (active) {
+          setOrders(data);
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    };
+
     void loadOrders(selectedStatus || undefined);
+
+    return () => {
+      active = false;
+    };
   }, [selectedStatus]);
 
   return (

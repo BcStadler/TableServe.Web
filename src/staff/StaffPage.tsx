@@ -12,21 +12,31 @@ function StaffPage() {
     <StaffCardSkeleton key={index} />
   ));
 
-  async function loadStaff() {
-    setLoading(true);
-
-    try {
-      const data = await staffAPI.list();
-      setStaff(data);
-    } catch (error: any) {
-      console.error(error);
-    } finally {
-      setLoading(false);
-    }
-  }
-
   useEffect(() => {
-    loadStaff();
+    let active = true;
+
+    const loadStaff = async () => {
+      setLoading(true);
+
+      try {
+        const data = await staffAPI.list();
+        if (active) {
+          setStaff(data);
+        }
+      } catch (error) {
+        console.error(error);
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    };
+
+    void loadStaff();
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   function removeStaff(staffMember: IStaff) {

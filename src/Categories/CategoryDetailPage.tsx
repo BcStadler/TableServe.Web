@@ -9,20 +9,35 @@ function CategoryDetailPage() {
   const [loading, setLoading] = useState(false);
   const [category, setCategory] = useState<ICategory | undefined>(undefined);
 
-  async function loadCategory() {
-    setLoading(true);
-    try {
-      setCategory(await categoryAPI.find(Number(id)));
-    } catch (error: any) {
-      toast.error(error.message);
-    } finally {
-      setLoading(false);
-    }
-  }
-
   useEffect(() => {
-    loadCategory();
-  }, []);
+    let active = true;
+
+    const loadCategory = async () => {
+      setLoading(true);
+      try {
+        const fetchedCategory = await categoryAPI.find(Number(id));
+        if (active) {
+          setCategory(fetchedCategory);
+        }
+      } catch (error) {
+        const message =
+          error instanceof Error
+            ? error.message
+            : "An unexpected error occurred.";
+        toast.error(message);
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    };
+
+    void loadCategory();
+
+    return () => {
+      active = false;
+    };
+  }, [id]);
 
   return (
     <section className="content container-fluid mx-5 my-2 py-4">

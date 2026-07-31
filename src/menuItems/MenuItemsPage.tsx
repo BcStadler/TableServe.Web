@@ -12,20 +12,30 @@ function MenuItemsPage() {
     <MenuItemCardSkeleton key={index} />
   ));
 
-  async function loadMenuItems() {
-    setLoading(true);
-    try {
-      const data = await menuItemAPI.list();
-      setMenuItems(data);
-    } catch (error: any) {
-      console.error(error);
-    } finally {
-      setLoading(false);
-    }
-  }
-
   useEffect(() => {
-    loadMenuItems();
+    let active = true;
+
+    const loadMenuItems = async () => {
+      setLoading(true);
+      try {
+        const data = await menuItemAPI.list();
+        if (active) {
+          setMenuItems(data);
+        }
+      } catch (error) {
+        console.error(error);
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    };
+
+    void loadMenuItems();
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (
