@@ -1,5 +1,5 @@
 import type { IMenuItem } from "../menuItems/IMenuItem";
-import type { IOrder } from "../Orders/IOrder";
+import type { IOrder } from "../orders/IOrder";
 
 export interface IOrderItem {
   id: number | undefined;
