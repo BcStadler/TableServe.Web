@@ -10,6 +10,7 @@ import OrderHeader from "./OrderHeader";
 import { IOrderItem } from "../orderItems/IOrderItem";
 import { orderItemAPI } from "../orderItems/OrderItemAPI";
 import { formatCurrency } from "../utility/formatUtilities";
+import { useStaffContext } from "../App";
 
 interface ICancelForm {
   cancellationReason: string | undefined;
@@ -23,6 +24,7 @@ function getErrorMessage(error: unknown) {
 
 function OrderDetailPage() {
   const { id } = useParams<{ id: string }>();
+  const { staff } = useStaffContext();
   const [loading, setLoading] = useState(false);
   const [order, setOrder] = useState<IOrder | undefined>(undefined);
   const [isCancelOpen, setIsCancelOpen] = useState(false);
@@ -30,6 +32,7 @@ function OrderDetailPage() {
     IOrderItem | undefined
   >(undefined);
   const normalizedStatus = order?.status?.trim().toUpperCase();
+  const isOwnOrder = order?.staffId === staff?.id;
   const orderItems = order?.orderItems ?? [];
   const runningTotal = orderItems.reduce(
     (total, item) => total + (item.menuItem?.price ?? 0) * item.quantity,
@@ -203,7 +206,11 @@ function OrderDetailPage() {
         <div className="d-flex justify-content-end gap-2">
           {normalizedStatus === "PLACED" && (
             <>
-              <button className="btn btn-outline-danger" onClick={openCancel}>
+              <button
+                className="btn btn-outline-danger"
+                onClick={openCancel}
+                disabled={!isOwnOrder}
+              >
                 Cancel Order
               </button>
               <button className="btn btn-primary" onClick={startPreparing}>
@@ -213,7 +220,11 @@ function OrderDetailPage() {
           )}
           {normalizedStatus === "PREPARING" && (
             <>
-              <button className="btn btn-outline-danger" onClick={openCancel}>
+              <button
+                className="btn btn-outline-danger"
+                onClick={openCancel}
+                disabled={!isOwnOrder}
+              >
                 Cancel Order
               </button>
               <button className="btn btn-primary" onClick={markReady}>

@@ -32,4 +32,15 @@ export const staffAPI = {
       method: "DELETE",
     });
   },
+
+  findByAccount(username: string, password: string): Promise<IStaff> {
+    return fetch(`${url}/login`, {
+      method: "POST",
+      body: JSON.stringify({ username, password }),
+      headers: { "Content-Type": "application/json" },
+    }).then((response) => {
+      if (!response.ok) throw new Error("Login failed");
+      return response.json() as Promise<IStaff>;
+    });
+  },
 };

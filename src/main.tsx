@@ -2,8 +2,11 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
 import "./index.css";
+import App from "./App";
 import ErrorPage from "./ErrorPage";
+import IndexPage from "./IndexPage";
 import Layout from "./Layout";
+import SignInPage from "./account/SignInPage";
 import MenuItemCreatePage from "./menuItems/MenuItemCreatePage";
 import MenuItemEditPage from "./menuItems/MenuItemEditPage";
 import MenuItemsPage from "./menuItems/MenuItemsPage";
@@ -21,30 +24,37 @@ import StaffPage from "./staff/StaffPage";
 
 const router = createBrowserRouter([
   {
-    element: <Layout />,
+    path: "/",
+    element: <App />,
     errorElement: <ErrorPage />,
     children: [
-      { index: true, element: <OrdersPage /> },
-      { path: "menuitems", element: <MenuItemsPage /> },
-      { path: "menuitems/create", element: <MenuItemCreatePage /> },
-      { path: "menuitems/edit/:id", element: <MenuItemEditPage /> },
-      { path: "orders", element: <OrdersPage /> },
-      { path: "orders/detail/:id", element: <OrderDetailPage /> },
+      { path: "signin", element: <SignInPage /> },
       {
-        path: "orders/detail/:id/orderitem/create",
-        element: <OrderItemCreatePage />,
+        element: <Layout />,
+        children: [
+          { index: true, element: <IndexPage /> },
+          { path: "menuitems", element: <MenuItemsPage /> },
+          { path: "menuitems/create", element: <MenuItemCreatePage /> },
+          { path: "menuitems/edit/:id", element: <MenuItemEditPage /> },
+          { path: "orders", element: <OrdersPage /> },
+          { path: "orders/detail/:id", element: <OrderDetailPage /> },
+          {
+            path: "orders/detail/:id/orderitem/create",
+            element: <OrderItemCreatePage />,
+          },
+          {
+            path: "orders/detail/:id/orderitem/edit/:itemId",
+            element: <OrderItemEditPage />,
+          },
+          { path: "categories", element: <CategoriesPage /> },
+          { path: "categories/create", element: <CategoryCreatePage /> },
+          { path: "categories/edit/:id", element: <CategoryEditPage /> },
+          { path: "categories/detail/:id", element: <CategoryDetailPage /> },
+          { path: "staff", element: <StaffPage /> },
+          { path: "staff/create", element: <StaffCreatePage /> },
+          { path: "staff/edit/:id", element: <StaffEditPage /> },
+        ],
       },
-      {
-        path: "orders/detail/:id/orderitem/edit/:itemId",
-        element: <OrderItemEditPage />,
-      },
-      { path: "categories", element: <CategoriesPage /> },
-      { path: "categories/create", element: <CategoryCreatePage /> },
-      { path: "categories/edit/:id", element: <CategoryEditPage /> },
-      { path: "categories/detail/:id", element: <CategoryDetailPage /> },
-      { path: "staff", element: <StaffPage /> },
-      { path: "staff/create", element: <StaffCreatePage /> },
-      { path: "staff/edit/:id", element: <StaffEditPage /> },
     ],
   },
 ]);

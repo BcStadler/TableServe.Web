@@ -1,6 +1,19 @@
-import { Link } from "react-router-dom";
+import Dropdown from "react-bootstrap/Dropdown";
+import { Link, useNavigate } from "react-router-dom";
+import { useStaffContext } from "./App";
 
 function Header() {
+  const navigate = useNavigate();
+  const { staff, setStaff } = useStaffContext();
+
+  function signout() {
+    localStorage.removeItem("staff");
+    setStaff(undefined);
+    navigate("/signin");
+  }
+
+  const initials = `${staff?.firstName.substring(0, 1) ?? ""}${staff?.lastName.substring(0, 1) ?? ""}`;
+
   return (
     <header>
       <div className="navbar bg-body-tertiary py-4 border-bottom">
@@ -27,6 +40,41 @@ function Header() {
               TableServe
             </span>
           </Link>
+          {staff ? (
+            <Dropdown align="end">
+              <Dropdown.Toggle
+                variant="outline-secondary"
+                id="staff-menu"
+                className="d-flex align-items-center gap-2 rounded-pill px-3 py-2"
+              >
+                <span
+                  className="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center"
+                  style={{
+                    width: 28,
+                    height: 28,
+                    fontSize: "0.8rem",
+                    fontWeight: 700,
+                  }}
+                >
+                  {initials}
+                </span>
+                <strong>
+                  {staff.firstName} {staff.lastName}
+                </strong>
+              </Dropdown.Toggle>
+              <Dropdown.Menu>
+                <Dropdown.Item href="#">Settings</Dropdown.Item>
+                <Dropdown.Divider />
+                <Dropdown.Item as="button" onClick={signout}>
+                  Sign out
+                </Dropdown.Item>
+              </Dropdown.Menu>
+            </Dropdown>
+          ) : (
+            <Link to="/signin" className="btn btn-primary">
+              Sign in
+            </Link>
+          )}
         </div>
       </div>
     </header>
