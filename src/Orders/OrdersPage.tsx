@@ -1,4 +1,4 @@
-import { useEffect, useState, type ChangeEvent } from "react";
+import { useEffect, useState, ChangeEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { IOrder } from "./IOrder";
 import { orderAPI } from "./OrderAPI";

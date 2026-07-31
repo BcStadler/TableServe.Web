@@ -1,4 +1,4 @@
-import type { IOrderItem } from "./IOrderItem";
+import { IOrderItem } from "./IOrderItem";
 
 const url = "http://localhost:5027/api/orderitems";
 
