@@ -55,7 +55,12 @@ function StaffCard({ staff, onRemove }: IStaffCardProps) {
               <span className="badge text-bg-dark mt-1">Manager</span>
             )}{" "}
             {staff.isAdmin && (
-              <span className="badge text-bg-primary mt-1">Admin</span>
+              <span
+                className="badge mt-1"
+                style={{ backgroundColor: "#ff7a00", color: "#fff" }}
+              >
+                Admin
+              </span>
             )}
           </div>
         </div>
