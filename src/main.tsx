@@ -13,6 +13,8 @@ import OrderItemCreatePage from "./orderItems/OrderItemCreatePage";
 import OrderItemEditPage from "./orderItems/OrderItemEditPage";
 import CategoriesPage from "./categories/CategoriesPage";
 import CategoryDetailPage from "./categories/CategoryDetailPage";
+import CategoryCreatePage from "./categories/CategoryCreatePage";
+import CategoryEditPage from "./categories/CategoryEditPage";
 import StaffCreatePage from "./staff/StaffCreatePage";
 import StaffEditPage from "./staff/StaffEditPage";
 import StaffPage from "./staff/StaffPage";
@@ -37,6 +39,8 @@ const router = createBrowserRouter([
         element: <OrderItemEditPage />,
       },
       { path: "categories", element: <CategoriesPage /> },
+      { path: "categories/create", element: <CategoryCreatePage /> },
+      { path: "categories/edit/:id", element: <CategoryEditPage /> },
       { path: "categories/detail/:id", element: <CategoryDetailPage /> },
       { path: "staff", element: <StaffPage /> },
       { path: "staff/create", element: <StaffCreatePage /> },
