@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { useForm, type SubmitHandler } from "react-hook-form";
+import { useForm, SubmitHandler } from "react-hook-form";
 import toast from "react-hot-toast";
-import type { IMenuItem } from "../menuItems/IMenuItem";
+import { IMenuItem } from "../menuItems/IMenuItem";
 import { menuItemAPI } from "../menuItems/MenuItemAPI";
-import type { IOrderItem } from "./IOrderItem";
+import { IOrderItem } from "./IOrderItem";
 import { orderItemAPI } from "./OrderItemAPI";
 import { formatCurrency } from "../utility/formatUtilities";
 

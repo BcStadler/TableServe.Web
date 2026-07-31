@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { Modal } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import { useForm, type SubmitHandler } from "react-hook-form";
+import { useForm, SubmitHandler } from "react-hook-form";
 import { useParams } from "react-router-dom";
 import toast from "react-hot-toast";
 import { IOrder } from "./IOrder";
 import { orderAPI } from "./OrderAPI";
 import OrderHeader from "./OrderHeader";
-import type { IOrderItem } from "../orderItems/IOrderItem";
+import { IOrderItem } from "../orderItems/IOrderItem";
 import { orderItemAPI } from "../orderItems/OrderItemAPI";
 import { formatCurrency } from "../utility/formatUtilities";
 

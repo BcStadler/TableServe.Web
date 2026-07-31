@@ -1,5 +1,5 @@
 import { IStaff } from "../staff/IStaff";
-import type { IOrderItem } from "../orderItems/IOrderItem";
+import { IOrderItem } from "../orderItems/IOrderItem";
 
 export class IOrder {
   id?: number;
