@@ -7,6 +7,20 @@ export const orderAPI = {
     const query = status ? `?status=${status}` : "";
     return fetch(`${url}${query}`).then((response) => response.json());
   },
+  post(order: IOrder): Promise<IOrder> {
+    return fetch(url, {
+      method: "POST",
+      body: JSON.stringify(order),
+      headers: { "Content-Type": "application/json" },
+    }).then((response) => response.json());
+  },
+  put(order: IOrder): Promise<IOrder> {
+    return fetch(`${url}/${order.id}`, {
+      method: "PUT",
+      body: JSON.stringify(order),
+      headers: { "Content-Type": "application/json" },
+    }).then((response) => response.json());
+  },
   delete(id: number) {
     return fetch(`${url}/${id}`, { method: "DELETE" });
   },

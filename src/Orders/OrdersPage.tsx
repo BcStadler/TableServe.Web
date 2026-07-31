@@ -1,5 +1,5 @@
 import { useEffect, useState, ChangeEvent } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { IOrder } from "./IOrder";
 import { orderAPI } from "./OrderAPI";
 import OrderRow from "./OrderRow";
@@ -52,7 +52,12 @@ function OrdersPage() {
 
   return (
     <section className="content container-fluid mx-5 my-2 py-4">
-      <h2 className="pb-4 mb-4 border-bottom border-2">Orders</h2>
+      <div className="d-flex justify-content-between align-items-center pb-4 mb-4 border-bottom border-2">
+        <h2 className="mb-0">Orders</h2>
+        <Link to="/orders/create" className="btn btn-primary">
+          Add Order
+        </Link>
+      </div>
       <section className="list bg-body-tertiary p-4 rounded-4">
         <select
           id="status"
