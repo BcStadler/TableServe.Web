@@ -55,90 +55,96 @@ function StaffForm() {
   };
 
   return (
-    <form className="d-flex flex-wrap w-75 gap-2" onSubmit={handleSubmit(save)}>
-      <div className="mb-3 w-50">
-        <label htmlFor="firstName" className="form-label">
-          First Name
-        </label>
-        <input
-          id="firstName"
-          type="text"
-          {...register("firstName", { required: "First name is required" })}
-          className={`form-control ${errors?.firstName && "is-invalid"}`}
-        />
-        <div className="invalid-feedback">{errors?.firstName?.message}</div>
+    <form className="w-75" onSubmit={handleSubmit(save)}>
+      <div className="d-flex gap-3 mb-3">
+        <div className="flex-fill">
+          <label htmlFor="firstName" className="form-label">
+            First Name
+          </label>
+          <input
+            id="firstName"
+            type="text"
+            {...register("firstName", { required: "First name is required" })}
+            className={`form-control ${errors?.firstName && "is-invalid"}`}
+          />
+          <div className="invalid-feedback">{errors?.firstName?.message}</div>
+        </div>
+        <div className="flex-fill">
+          <label htmlFor="lastName" className="form-label">
+            Last Name
+          </label>
+          <input
+            id="lastName"
+            type="text"
+            {...register("lastName", { required: "Last name is required" })}
+            className={`form-control ${errors?.lastName && "is-invalid"}`}
+          />
+          <div className="invalid-feedback">{errors?.lastName?.message}</div>
+        </div>
       </div>
-      <div className="mb-3 w-50">
-        <label htmlFor="lastName" className="form-label">
-          Last Name
-        </label>
-        <input
-          id="lastName"
-          type="text"
-          {...register("lastName", { required: "Last name is required" })}
-          className={`form-control ${errors?.lastName && "is-invalid"}`}
-        />
-        <div className="invalid-feedback">{errors?.lastName?.message}</div>
+      <div className="d-flex gap-3 mb-3">
+        <div className="flex-fill">
+          <label htmlFor="username" className="form-label">
+            Username
+          </label>
+          <input
+            id="username"
+            type="text"
+            {...register("username", {
+              required: "Username is required",
+              maxLength: { value: 50, message: "Username is too long" },
+            })}
+            className={`form-control ${errors?.username && "is-invalid"}`}
+          />
+          <div className="invalid-feedback">{errors?.username?.message}</div>
+        </div>
+        <div className="flex-fill">
+          <label htmlFor="password" className="form-label">
+            Password
+          </label>
+          <input
+            id="password"
+            type="password"
+            {...register("password", {
+              required: "Password is required",
+              maxLength: { value: 60, message: "Password is too long" },
+            })}
+            className={`form-control ${errors?.password && "is-invalid"}`}
+          />
+          <div className="invalid-feedback">{errors?.password?.message}</div>
+        </div>
       </div>
-      <div className="mb-3 w-50">
-        <label htmlFor="username" className="form-label">
-          Username
-        </label>
-        <input
-          id="username"
-          type="text"
-          {...register("username", {
-            required: "Username is required",
-            maxLength: { value: 50, message: "Username is too long" },
-          })}
-          className={`form-control ${errors?.username && "is-invalid"}`}
-        />
-        <div className="invalid-feedback">{errors?.username?.message}</div>
+      <div className="d-flex gap-3 mb-3">
+        <div className="flex-fill">
+          <label htmlFor="email" className="form-label">
+            Email
+          </label>
+          <input
+            id="email"
+            type="email"
+            {...register("email", {
+              pattern: {
+                value: /^$|^\S+@\S+\.\S+$/,
+                message: "Enter a valid email",
+              },
+            })}
+            className={`form-control ${errors?.email && "is-invalid"}`}
+          />
+          <div className="invalid-feedback">{errors?.email?.message}</div>
+        </div>
+        <div className="flex-fill">
+          <label htmlFor="phone" className="form-label">
+            Phone
+          </label>
+          <input
+            id="phone"
+            type="text"
+            {...register("phone")}
+            className="form-control"
+          />
+        </div>
       </div>
-      <div className="mb-3 w-50">
-        <label htmlFor="password" className="form-label">
-          Password
-        </label>
-        <input
-          id="password"
-          type="password"
-          {...register("password", {
-            required: "Password is required",
-            maxLength: { value: 60, message: "Password is too long" },
-          })}
-          className={`form-control ${errors?.password && "is-invalid"}`}
-        />
-        <div className="invalid-feedback">{errors?.password?.message}</div>
-      </div>
-      <div className="mb-3 w-50">
-        <label htmlFor="email" className="form-label">
-          Email
-        </label>
-        <input
-          id="email"
-          type="email"
-          {...register("email", {
-            pattern: {
-              value: /^$|^\S+@\S+\.\S+$/,
-              message: "Enter a valid email",
-            },
-          })}
-          className={`form-control ${errors?.email && "is-invalid"}`}
-        />
-        <div className="invalid-feedback">{errors?.email?.message}</div>
-      </div>
-      <div className="mb-3 w-50">
-        <label htmlFor="phone" className="form-label">
-          Phone
-        </label>
-        <input
-          id="phone"
-          type="text"
-          {...register("phone")}
-          className="form-control"
-        />
-      </div>
-      <div className="mb-3 w-100">
+      <div className="mb-3">
         <label className="form-label d-block">Roles</label>
         <div className="form-check form-check-inline">
           <input
