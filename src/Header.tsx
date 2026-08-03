@@ -43,24 +43,27 @@ function Header() {
           {staff ? (
             <Dropdown align="end">
               <Dropdown.Toggle
-                variant="outline-secondary"
+                variant="link"
                 id="staff-menu"
-                className="d-flex align-items-center gap-2 rounded-pill px-3 py-2"
+                className="d-flex align-items-center gap-2 border-0 bg-transparent p-0 text-decoration-none shadow-none"
+                style={{ color: "#667085" }}
               >
                 <span
-                  className="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center"
+                  className="rounded-circle d-inline-flex align-items-center justify-content-center"
                   style={{
-                    width: 28,
-                    height: 28,
-                    fontSize: "0.8rem",
-                    fontWeight: 700,
+                    width: 40,
+                    height: 40,
+                    fontSize: "1rem",
+                    fontWeight: 500,
+                    backgroundColor: "#DCEBFF",
+                    color: "#6B8DBA",
                   }}
                 >
                   {initials}
                 </span>
-                <strong>
+                <span className="fw-semibold" style={{ color: "#667085" }}>
                   {staff.firstName} {staff.lastName}
-                </strong>
+                </span>
               </Dropdown.Toggle>
               <Dropdown.Menu>
                 <Dropdown.Item href="#">Settings</Dropdown.Item>

@@ -204,24 +204,6 @@ function OrderDetailPage() {
       <div className="d-flex justify-content-between pb-4 mb-4 border-bottom border-2">
         <h2>Order</h2>
         <div className="d-flex justify-content-end gap-2">
-          {order?.id && (
-            <Link
-              to={`/orders/edit/${order.id}`}
-              className="btn btn-outline-primary"
-              aria-label="Edit order"
-            >
-              <svg
-                className="bi"
-                width={16}
-                height={16}
-                viewBox="0 0 16 16"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10L3 14l.146-2.854 10-10zM11.207 2 4 9.207V12h2.793L14 4.793 11.207 2z" />
-              </svg>
-            </Link>
-          )}
           {normalizedStatus === "PLACED" && (
             <>
               <button
@@ -254,6 +236,24 @@ function OrderDetailPage() {
             <button className="btn btn-primary" onClick={markServed}>
               Mark Served
             </button>
+          )}
+          {order?.id && (
+            <Link
+              to={`/orders/edit/${order.id}`}
+              className="btn btn-outline-primary"
+              aria-label="Edit order"
+            >
+              <svg
+                className="bi"
+                width={16}
+                height={16}
+                viewBox="0 0 16 16"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10L3 14l.146-2.854 10-10zM11.207 2 4 9.207V12h2.793L14 4.793 11.207 2z" />
+              </svg>
+            </Link>
           )}
         </div>
       </div>

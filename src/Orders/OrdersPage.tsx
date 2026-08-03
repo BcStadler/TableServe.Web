@@ -10,6 +10,12 @@ function OrdersPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedStatus = searchParams.get("status") ?? "";
 
+  const addButtonStyle = {
+    backgroundColor: "#ff7a00",
+    borderColor: "#ff7a00",
+    color: "#fff",
+  } as const;
+
   function removeOrder(order: IOrder) {
     setOrders((previousOrders) =>
       previousOrders.filter((o) => o.id !== order.id),
@@ -54,8 +60,18 @@ function OrdersPage() {
     <section className="content container-fluid mx-5 my-2 py-4">
       <div className="d-flex justify-content-between align-items-center pb-4 mb-4 border-bottom border-2">
         <h2 className="mb-0">Orders</h2>
-        <Link to="/orders/create" className="btn btn-primary">
-          Add Order
+        <Link
+          to="/orders/create"
+          className="btn d-inline-flex align-items-center gap-2"
+          style={addButtonStyle}
+        >
+          <span
+            style={{ fontSize: "1.50rem", lineHeight: 1, fontWeight: 700 }}
+            aria-hidden="true"
+          >
+            +
+          </span>
+          <span>Add Order</span>
         </Link>
       </div>
       <section className="list bg-body-tertiary p-4 rounded-4">
