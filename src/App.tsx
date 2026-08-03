@@ -33,7 +33,7 @@ function App() {
           success: { iconTheme: { primary: "#FF7A00", secondary: "white" } },
           style: { maxWidth: 500 },
         }}
-         />
+      />
       <Outlet />
     </StaffContext.Provider>
   );
