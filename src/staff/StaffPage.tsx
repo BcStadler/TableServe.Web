@@ -4,6 +4,7 @@ import { IStaff } from "./IStaff";
 import StaffCard from "./StaffCard.tsx";
 import StaffCardSkeleton from "./StaffCardSkeleton.tsx";
 import { staffAPI } from "./StaffAPI";
+import toast from "react-hot-toast";
 
 function StaffPage() {
   const [staff, setStaff] = useState<IStaff[]>([]);
@@ -24,7 +25,11 @@ function StaffPage() {
           setStaff(data);
         }
       } catch (error) {
-        console.error(error);
+        const message =
+          error instanceof Error
+            ? error.message
+            : "An unexpected error occurred.";
+        toast.error(message, { duration: 6000 });
       } finally {
         if (active) {
           setLoading(false);

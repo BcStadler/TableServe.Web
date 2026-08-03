@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { IOrder } from "./IOrder";
 import { orderAPI } from "./OrderAPI";
 import OrderRow from "./OrderRow";
+import toast from "react-hot-toast";
 
 function OrdersPage() {
   const [loading, setLoading] = useState(false);
@@ -42,6 +43,12 @@ function OrdersPage() {
         if (active) {
           setOrders(data);
         }
+      } catch (error) {
+        const message =
+          error instanceof Error
+            ? error.message
+            : "An unexpected error occurred.";
+        toast.error(message, { duration: 6000 });
       } finally {
         if (active) {
           setLoading(false);

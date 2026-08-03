@@ -1,9 +1,8 @@
 import Dropdown from "react-bootstrap/Dropdown";
 import { Link } from "react-router-dom";
-import { ICategory } from "./ICategory"
+import { ICategory } from "./ICategory";
 import { categoryAPI } from "./CategoryAPI";
-
-
+import toast from "react-hot-toast";
 
 interface ICategoryCardProps {
   category: ICategory;
@@ -37,8 +36,17 @@ function CategoryCard({ category, onRemove }: ICategoryCardProps) {
             onClick={async (event) => {
               event.preventDefault();
               if (confirm("Delete this category?") && category.id) {
-                await categoryAPI.delete(category.id);
-                onRemove(category);
+                try {
+                  await categoryAPI.delete(category.id);
+                  onRemove(category);
+                  toast.success("Successfully deleted.");
+                } catch (error) {
+                  const message =
+                    error instanceof Error
+                      ? error.message
+                      : "An unexpected error occurred.";
+                  toast.error(message, { duration: 6000 });
+                }
               }
             }}
           >

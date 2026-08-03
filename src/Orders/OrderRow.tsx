@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { IOrder } from "./IOrder";
 import { orderAPI } from "./OrderAPI";
 import { getTextBackgroundByStatus } from "../utility/formatUtilities";
+import toast from "react-hot-toast";
 
 interface OrderRowProps {
   order: IOrder;
@@ -67,8 +68,17 @@ function OrderRow({ order, onRemove }: OrderRowProps) {
                 event.preventDefault();
                 if (confirm("Are you sure you want to delete this order?")) {
                   if (order.id) {
-                    await orderAPI.delete(order.id);
-                    onRemove(order);
+                    try {
+                      await orderAPI.delete(order.id);
+                      onRemove(order);
+                      toast.success("Successfully deleted.");
+                    } catch (error) {
+                      const message =
+                        error instanceof Error
+                          ? error.message
+                          : "An unexpected error occurred.";
+                      toast.error(message, { duration: 6000 });
+                    }
                   }
                 }
               }}

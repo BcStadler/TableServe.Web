@@ -3,6 +3,7 @@ import Dropdown from "react-bootstrap/Dropdown";
 import { Link } from "react-router-dom";
 import { formatPhoneNumber } from "../utility/formatUtilities";
 import { staffAPI } from "./StaffAPI";
+import toast from "react-hot-toast";
 
 interface IStaffCardProps {
   staff: IStaff;
@@ -33,8 +34,17 @@ function StaffCard({ staff, onRemove }: IStaffCardProps) {
             onClick={async (event) => {
               event.preventDefault();
               if (confirm("Delete this staff member?") && staff.id) {
-                await staffAPI.delete(staff.id);
-                onRemove(staff);
+                try {
+                  await staffAPI.delete(staff.id);
+                  onRemove(staff);
+                  toast.success("Successfully deleted.");
+                } catch (error) {
+                  const message =
+                    error instanceof Error
+                      ? error.message
+                      : "An unexpected error occurred.";
+                  toast.error(message, { duration: 6000 });
+                }
               }
             }}
           >

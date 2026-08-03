@@ -1,14 +1,15 @@
 import { IStaff } from "./IStaff";
+import { BASE_URL, checkStatus, parseJSON } from "../utility/fetchUtilities";
 
-const url = "http://localhost:5027/api/staff";
+const url = `${BASE_URL}/staff`;
 
 export const staffAPI = {
   list(): Promise<IStaff[]> {
-    return fetch(url).then((response) => response.json());
+    return fetch(url).then(checkStatus).then(parseJSON);
   },
 
   find(id: number): Promise<IStaff> {
-    return fetch(`${url}/${id}`).then((response) => response.json());
+    return fetch(`${url}/${id}`).then(checkStatus).then(parseJSON);
   },
 
   post(staff: IStaff): Promise<IStaff> {
@@ -16,7 +17,9 @@ export const staffAPI = {
       method: "POST",
       body: JSON.stringify(staff),
       headers: { "Content-Type": "application/json" },
-    }).then((response) => response.json());
+    })
+      .then(checkStatus)
+      .then(parseJSON);
   },
 
   put(staff: IStaff): Promise<IStaff> {
@@ -24,13 +27,15 @@ export const staffAPI = {
       method: "PUT",
       body: JSON.stringify(staff),
       headers: { "Content-Type": "application/json" },
-    }).then((response) => response.json());
+    })
+      .then(checkStatus)
+      .then(parseJSON);
   },
 
   delete(id: number): Promise<Response> {
     return fetch(`${url}/${id}`, {
       method: "DELETE",
-    });
+    }).then(checkStatus);
   },
 
   findByAccount(username: string, password: string): Promise<IStaff> {
@@ -38,9 +43,8 @@ export const staffAPI = {
       method: "POST",
       body: JSON.stringify({ username, password }),
       headers: { "Content-Type": "application/json" },
-    }).then((response) => {
-      if (!response.ok) throw new Error("Login failed");
-      return response.json() as Promise<IStaff>;
-    });
+    })
+      .then(checkStatus)
+      .then(parseJSON);
   },
 };

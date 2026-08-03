@@ -4,6 +4,7 @@ import { ICategory } from "./ICategory";
 import CategoryCard from "./CategoryCard";
 import CategoryCardSkeleton from "./CategoryCardSkeleton";
 import { categoryAPI } from "./CategoryAPI";
+import toast from "react-hot-toast";
 
 function CategoriesPage() {
   const [categories, setCategories] = useState<ICategory[]>([]);
@@ -31,7 +32,11 @@ function CategoriesPage() {
           setCategories(data);
         }
       } catch (error) {
-        console.error(error);
+        const message =
+          error instanceof Error
+            ? error.message
+            : "An unexpected error occurred.";
+        toast.error(message, { duration: 6000 });
       } finally {
         if (active) {
           setLoading(false);
