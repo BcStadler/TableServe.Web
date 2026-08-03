@@ -11,20 +11,19 @@ import { orderAPI } from "./OrderAPI";
 const emptyOrder: IOrder = {
   id: undefined,
   tableNumber: undefined,
-  notes: "",
+  notes: undefined,
   status: "PLACED",
+  cancellationReason: undefined,
   total: 0,
-  orderedAt: "",
+  orderedAt: new Date().toISOString(),
   staffId: undefined,
-  staff: undefined,
-  staffName: "",
-  cancellationReason: "",
   orderItems: [],
 };
 
 function OrderForm() {
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
+  const isEdit = Boolean(id);
   const { staff } = useStaffContext();
   const [staffList, setStaffList] = useState<IStaff[]>([]);
 
@@ -41,7 +40,8 @@ function OrderForm() {
       await loadStaff();
 
       if (!id) {
-        return { ...emptyOrder, staffId: staff?.id, status: "PLACED" };
+        emptyOrder.staffId = staff?.id;
+        return emptyOrder;
       }
 
       return await orderAPI.find(Number(id));
@@ -56,9 +56,13 @@ function OrderForm() {
       delete order.orderItems;
 
       if (!order.id) {
-        order = await orderAPI.post(order);
+        const newOrder = await orderAPI.post(order);
+        toast.success("Successfully saved.");
+        navigate(`/orders/detail/${newOrder.id}`);
       } else {
-        order = await orderAPI.put(order);
+        await orderAPI.put(order);
+        toast.success("Successfully saved.");
+        navigate(`/orders/detail/${order.id}`);
       }
     } catch (error) {
       const message =
@@ -68,14 +72,6 @@ function OrderForm() {
       toast.error(message, { duration: 6000 });
       return;
     }
-
-    if (!order.id) {
-      navigate("/orders");
-      return;
-    }
-
-    toast.success("Successfully saved.");
-    navigate(`/orders/detail/${order.id}`);
   };
 
   return (
@@ -134,7 +130,7 @@ function OrderForm() {
         <select
           id="status"
           {...register("status", { required: "Status is required" })}
-          disabled
+          disabled={!isEdit}
           className={`form-select ${errors?.status && "is-invalid"}`}
           defaultValue="PLACED"
         >

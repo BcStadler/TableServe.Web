@@ -33,6 +33,7 @@ function OrderDetailPage() {
   >(undefined);
   const normalizedStatus = order?.status?.trim().toUpperCase();
   const isOwnOrder = order?.staffId === staff?.id;
+  const canCancel = isOwnOrder || !!staff?.isManager;
   const orderItems = order?.orderItems ?? [];
   const runningTotal = orderItems.reduce(
     (total, item) => total + (item.menuItem?.price ?? 0) * item.quantity,
@@ -209,7 +210,7 @@ function OrderDetailPage() {
               <button
                 className="btn btn-outline-danger"
                 onClick={openCancel}
-                disabled={!isOwnOrder}
+                disabled={!canCancel}
               >
                 Cancel Order
               </button>
@@ -223,7 +224,7 @@ function OrderDetailPage() {
               <button
                 className="btn btn-outline-danger"
                 onClick={openCancel}
-                disabled={!isOwnOrder}
+                disabled={!canCancel}
               >
                 Cancel Order
               </button>

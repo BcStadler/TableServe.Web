@@ -1,8 +1,8 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
-import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
-import { useStaffContext } from "../App";
+import toast from "react-hot-toast";
 import { staffAPI } from "../staff/StaffAPI";
+import { useStaffContext } from "../App";
 import type { IStaff } from "../staff/IStaff";
 
 interface IAccount {
@@ -10,7 +10,7 @@ interface IAccount {
   password: string;
 }
 
-function persistStaff(staff: Omit<IStaff, "password">) {
+function persistStaff(staff: IStaff) {
   localStorage.setItem("staff", JSON.stringify(staff));
 }
 
@@ -27,14 +27,12 @@ function SignInPage() {
 
   const signin: SubmitHandler<IAccount> = async (account) => {
     try {
-      const authenticatedStaff = await staffAPI.findByAccount(
+      const { password: _, ...safeStaff } = await staffAPI.findByAccount(
         account.username,
         account.password,
       );
-      const { password, ...safeStaff } = authenticatedStaff;
-      void password;
-
-      persistStaff(safeStaff);
+      void _;
+      persistStaff(safeStaff as IStaff);
       setStaff(safeStaff as IStaff);
       navigate("/orders");
     } catch {
@@ -43,67 +41,58 @@ function SignInPage() {
   };
 
   return (
-    <section className="signin d-flex align-items-center justify-content-center p-3">
-      <div
-        className="card shadow-sm border-0"
-        style={{ maxWidth: 420, width: "100%" }}
+    <main className="signin d-flex flex-column gap-4 justify-content-center align-items-center">
+      <svg
+        width={100}
+        height={78}
+        viewBox="0 0 78 32"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
       >
-        <div className="card-body p-4 p-md-5">
-          <div className="d-flex align-items-center justify-content-center mb-4">
-            <svg
-              width={78}
-              height={32}
-              viewBox="0 0 78 32"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <path d="M55.5 0H77.5L58.5 32H36.5L55.5 0Z" fill="#FF7A00" />
-              <path d="M35.5 0H51.5L32.5 32H16.5L35.5 0Z" fill="#FF9736" />
-              <path d="M19.5 0H31.5L12.5 32H0.5L19.5 0Z" fill="#FFBC7D" />
-            </svg>
-            <span className="h4 ms-2 mb-0" style={{ color: "#FF7A00" }}>
-              TableServe
-            </span>
-          </div>
-          <p className="text-body-secondary text-center mb-4">
-            Sign in to continue
-          </p>
+        <path d="M55.5 0H77.5L58.5 32H36.5L55.5 0Z" fill="#FF7A00" />
+        <path d="M35.5 0H51.5L32.5 32H16.5L35.5 0Z" fill="#FF9736" />
+        <path d="M19.5 0H31.5L12.5 32H0.5L19.5 0Z" fill="#FFBC7D" />
+      </svg>
+      <span className="mx-2 fw-semibold" style={{ color: "#FF7A00" }}>
+        TableServe
+      </span>
 
-          <form className="d-flex flex-column" onSubmit={handleSubmit(signin)}>
-            <div className="mb-3">
-              <label htmlFor="username" className="form-label">
-                Username
-              </label>
-              <input
-                id="username"
-                type="text"
-                {...register("username", { required: "Username is required" })}
-                className={`form-control ${errors.username ? "is-invalid" : ""}`}
-                autoComplete="username"
-              />
-              <div className="invalid-feedback">{errors.username?.message}</div>
-            </div>
-            <div className="mb-4">
-              <label htmlFor="password" className="form-label">
-                Password
-              </label>
-              <input
-                id="password"
-                type="password"
-                {...register("password", { required: "Password is required" })}
-                className={`form-control ${errors.password ? "is-invalid" : ""}`}
-                autoComplete="current-password"
-              />
-              <div className="invalid-feedback">{errors.password?.message}</div>
-            </div>
-            <button className="btn btn-lg btn-primary" type="submit">
-              Sign in
-            </button>
-          </form>
-        </div>
+      <div className="card w-25 p-4">
+        <h4 className="card-title">Sign in</h4>
+        <form className="d-flex flex-column" onSubmit={handleSubmit(signin)}>
+          <div className="mb-3">
+            <label htmlFor="username" className="form-label">
+              Username
+            </label>
+            <input
+              id="username"
+              type="text"
+              {...register("username", { required: "Username is required" })}
+              className={`form-control ${errors?.username && "is-invalid"}`}
+            />
+            <div className="invalid-feedback">{errors?.username?.message}</div>
+          </div>
+          <div className="mb-1">
+            <label htmlFor="password" className="form-label">
+              Password
+            </label>
+            <input
+              id="password"
+              type="password"
+              {...register("password", { required: "Password is required" })}
+              className={`form-control ${errors?.password && "is-invalid"}`}
+            />
+            <div className="invalid-feedback">{errors?.password?.message}</div>
+          </div>
+          <div className="mb-4 form-text">
+            <a href="#">Forgot It?</a>
+          </div>
+          <div className="d-grid gap-2">
+            <button className="btn btn-lg btn-primary">Sign in</button>
+          </div>
+        </form>
       </div>
-    </section>
+    </main>
   );
 }
 

@@ -12,8 +12,6 @@ function Header() {
     navigate("/signin");
   }
 
-  const initials = `${staff?.firstName.substring(0, 1) ?? ""}${staff?.lastName.substring(0, 1) ?? ""}`;
-
   return (
     <header>
       <div className="navbar bg-body-tertiary py-4 border-bottom">
@@ -41,32 +39,27 @@ function Header() {
             </span>
           </Link>
           {staff ? (
-            <Dropdown align="end">
+            <Dropdown className="me-4" align="end">
               <Dropdown.Toggle
-                variant="link"
-                id="staff-menu"
-                className="d-flex align-items-center gap-2 border-0 bg-transparent p-0 text-decoration-none shadow-none"
-                style={{ color: "#667085" }}
+                as="a"
+                variant="light"
+                className="d-flex text-secondary align-items-center text-decoration-none"
               >
-                <span
-                  className="rounded-circle d-inline-flex align-items-center justify-content-center"
-                  style={{
-                    width: 40,
-                    height: 40,
-                    fontSize: "1rem",
-                    fontWeight: 500,
-                    backgroundColor: "#DCEBFF",
-                    color: "#6B8DBA",
-                  }}
+                <div
+                  style={{ width: "3rem", height: "3rem" }}
+                  className="d-flex bg-primary-subtle fs-5 text-secondary align-items-center justify-content-center rounded-circle me-2"
                 >
-                  {initials}
-                </span>
-                <span className="fw-semibold" style={{ color: "#667085" }}>
+                  {staff.firstName.substring(0, 1)}
+                  {staff.lastName.substring(0, 1)}
+                </div>
+                <strong>
+                  {" "}
                   {staff.firstName} {staff.lastName}
-                </span>
+                </strong>
               </Dropdown.Toggle>
               <Dropdown.Menu>
                 <Dropdown.Item href="#">Settings</Dropdown.Item>
+                <Dropdown.Item href="#">Profile</Dropdown.Item>
                 <Dropdown.Divider />
                 <Dropdown.Item as="button" onClick={signout}>
                   Sign out

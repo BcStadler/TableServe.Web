@@ -33,22 +33,24 @@ function AppNav() {
           Orders
         </Nav.Link>
       </Nav.Item>
-      <Nav.Item as="li">
-        <Nav.Link eventKey="/menuitems" as={Link} to="/menuitems">
-          <svg
-            className="bi pe-none me-2"
-            width={16}
-            height={16}
-            fill="currentColor"
-            viewBox="0 0 16 16"
-            aria-hidden="true"
-          >
-            <path d="M5 8.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5Zm0-2a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5Zm0 4a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5Z" />
-            <path d="M3 0h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Zm8 1H3a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1Z" />
-          </svg>
-          Menu
-        </Nav.Link>
-      </Nav.Item>
+      {isAdmin && (
+        <Nav.Item as="li">
+          <Nav.Link eventKey="/menuitems" as={Link} to="/menuitems">
+            <svg
+              className="bi pe-none me-2"
+              width={16}
+              height={16}
+              fill="currentColor"
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+            >
+              <path d="M5 8.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5Zm0-2a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5Zm0 4a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5Z" />
+              <path d="M3 0h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Zm8 1H3a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1Z" />
+            </svg>
+            Menu
+          </Nav.Link>
+        </Nav.Item>
+      )}
       {isAdmin && (
         <Nav.Item as="li">
           <Nav.Link eventKey="/categories" as={Link} to="/categories">

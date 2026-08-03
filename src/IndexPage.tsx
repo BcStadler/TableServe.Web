@@ -9,7 +9,7 @@ function IndexPage() {
   useEffect(() => {
     if (!staff) navigate("/signin");
     else navigate("/orders");
-  }, [navigate, staff]);
+  }, []);
 
   return null;
 }
