@@ -1,4 +1,4 @@
-import type { ICategory } from "../categories/ICategory";
+import { ICategory } from "../categories/ICategory";
 
 export interface IMenuItem {
   id: number | undefined;

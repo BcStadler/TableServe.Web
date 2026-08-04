@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { useForm, type SubmitHandler } from "react-hook-form";
+import { useForm, SubmitHandler } from "react-hook-form";
 import toast from "react-hot-toast";
 import { useStaffContext } from "../App";
 import { staffAPI } from "../staff/StaffAPI";
-import type { IStaff } from "../staff/IStaff";
-import type { IOrder } from "./IOrder";
+import { IStaff } from "../staff/IStaff";
+import { IOrder } from "./IOrder";
 import { orderAPI } from "./OrderAPI";
 
 const emptyOrder: IOrder = {
