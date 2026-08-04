@@ -6,6 +6,7 @@ function AppNav() {
   const location = useLocation();
   const { staff } = useStaffContext();
   const isAdmin = !!staff?.isAdmin;
+  const canManage = isAdmin || !!staff?.isManager;
 
   return (
     <Nav
@@ -33,7 +34,7 @@ function AppNav() {
           Orders
         </Nav.Link>
       </Nav.Item>
-      {isAdmin && (
+      {canManage && (
         <Nav.Item as="li">
           <Nav.Link eventKey="/menuitems" as={Link} to="/menuitems">
             <svg
@@ -51,7 +52,7 @@ function AppNav() {
           </Nav.Link>
         </Nav.Item>
       )}
-      {isAdmin && (
+      {canManage && (
         <Nav.Item as="li">
           <Nav.Link eventKey="/categories" as={Link} to="/categories">
             <svg
@@ -68,7 +69,7 @@ function AppNav() {
           </Nav.Link>
         </Nav.Item>
       )}
-      {isAdmin && (
+      {canManage && (
         <Nav.Item as="li">
           <Nav.Link eventKey="/staff" as={Link} to="/staff">
             <svg

@@ -116,6 +116,7 @@ function OrderDetailPage() {
     try {
       await orderAPI.cancel(order.id, form.cancellationReason);
       setIsCancelOpen(false);
+      toast.success("Successfully saved.");
       await loadOrder();
     } catch (error) {
       toast.error(getErrorMessage(error));

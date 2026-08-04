@@ -21,7 +21,12 @@ export function useStaffContext(): StaffContextType {
 function getPersistedStaff() {
   const staffAsJSON = localStorage.getItem("staff");
   if (!staffAsJSON) return undefined;
-  return JSON.parse(staffAsJSON);
+  try {
+    return JSON.parse(staffAsJSON);
+  } catch {
+    localStorage.removeItem("staff");
+    return undefined;
+  }
 }
 
 function App() {

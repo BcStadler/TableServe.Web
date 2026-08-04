@@ -1,4 +1,5 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { staffAPI } from "../staff/StaffAPI";
@@ -16,7 +17,7 @@ function persistStaff(staff: IStaff) {
 
 function SignInPage() {
   const navigate = useNavigate();
-  const { setStaff } = useStaffContext();
+  const { staff, setStaff } = useStaffContext();
   const {
     register,
     handleSubmit,
@@ -39,6 +40,12 @@ function SignInPage() {
       toast.error("Unsuccessful sign in. Please try again.");
     }
   };
+
+  useEffect(() => {
+    if (staff) {
+      navigate("/orders");
+    }
+  }, [staff, navigate]);
 
   return (
     <main className="signin d-flex flex-column gap-4 justify-content-center align-items-center">
