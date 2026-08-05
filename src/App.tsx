@@ -35,7 +35,7 @@ function App() {
     <StaffContext.Provider value={{ staff, setStaff }}>
       <Toaster
         toastOptions={{
-          success: { iconTheme: { primary: "#FF7A00", secondary: "white" } },
+          success: { iconTheme: { primary: "#0400ff", secondary: "white" } },
           style: { maxWidth: 500 },
         }}
       />
