@@ -58,6 +58,7 @@ function MenuItemCard({ menuItem, onRemove }: IMenuItemCardProps) {
       </div>
       <span className="fs-4 fw-medium">{menuItem.name}</span>
       <span className="fs-5 fw-light">${menuItem.price}</span>
+      <div className="badge bg-secondary">{menuItem.category?.name}</div>
     </div>
   );
 }

@@ -21,3 +21,4 @@ export async function checkStatus(response: Response) {
 export function parseJSON(response: Response) {
   return response.json();
 }
+
