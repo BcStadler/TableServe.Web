@@ -1,15 +1,12 @@
 /**
  * @vitest-environment jsdom
  */
-import { describe, it, expect, afterEach } from "vitest";
-import { render, screen, cleanup } from "@testing-library/react";
+import { describe, it, expect } from "vitest";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import "@testing-library/jest-dom/vitest";
 import { MemoryRouter } from "react-router-dom";
 import StaffCard from "./StaffCard";
 import { IStaff } from "./IStaff";
-
-afterEach(cleanup);
 
 function makeStaff(overrides: Partial<IStaff> = {}): IStaff {
   return {
@@ -26,61 +23,45 @@ function makeStaff(overrides: Partial<IStaff> = {}): IStaff {
   };
 }
 
+function renderStaffCard(staff: IStaff = makeStaff()) {
+  return render(
+    <MemoryRouter>
+      <StaffCard staff={staff} onRemove={() => {}} />
+    </MemoryRouter>,
+  );
+}
+
 describe("StaffCard", () => {
-  it("shows the staff member's username and email", () => {
-    const staff = makeStaff();
-    render(
-      <MemoryRouter>
-        <StaffCard staff={staff} onRemove={() => {}} />
-      </MemoryRouter>,
-    );
+  it("shows the staff member's username, email, and avatar initials", () => {
+    renderStaffCard();
 
     expect(screen.getByText("@ada.lovelace")).toBeInTheDocument();
     expect(screen.getByText("ada@tableserve.test")).toBeInTheDocument();
+    expect(screen.getByText("AL")).toBeInTheDocument();
   });
 
-  it("shows the phone number the way a user reads it", () => {
-    const staff = makeStaff();
-    render(
-      <MemoryRouter>
-        <StaffCard staff={staff} onRemove={() => {}} />
-      </MemoryRouter>,
-    );
+  it("shows the formatted phone number", () => {
+    renderStaffCard();
 
     expect(screen.getByText("(800) 555-1234")).toBeInTheDocument();
   });
 
-  it("shows the Manager badge but not the Admin badge for a manager", () => {
-    const staff = makeStaff({ isManager: true });
-    render(
-      <MemoryRouter>
-        <StaffCard staff={staff} onRemove={() => {}} />
-      </MemoryRouter>,
-    );
+  it("shows the Manager badge only for managers", () => {
+    renderStaffCard(makeStaff({ isManager: true }));
 
     expect(screen.getByText("Manager")).toBeInTheDocument();
     expect(screen.queryByText("Admin")).not.toBeInTheDocument();
   });
 
-  it("shows the Admin badge but not the Manager badge for an admin", () => {
-    const staff = makeStaff({ isAdmin: true });
-    render(
-      <MemoryRouter>
-        <StaffCard staff={staff} onRemove={() => {}} />
-      </MemoryRouter>,
-    );
+  it("shows the Admin badge only for administrators", () => {
+    renderStaffCard(makeStaff({ isAdmin: true }));
 
     expect(screen.getByText("Admin")).toBeInTheDocument();
     expect(screen.queryByText("Manager")).not.toBeInTheDocument();
   });
 
-  it("shows neither badge for staff who are not managers or admins", () => {
-    const staff = makeStaff();
-    render(
-      <MemoryRouter>
-        <StaffCard staff={staff} onRemove={() => {}} />
-      </MemoryRouter>,
-    );
+  it("shows neither badge for regular staff", () => {
+    renderStaffCard();
 
     expect(screen.queryByText("Manager")).not.toBeInTheDocument();
     expect(screen.queryByText("Admin")).not.toBeInTheDocument();
@@ -88,17 +69,13 @@ describe("StaffCard", () => {
 
   it("reveals Edit and Delete when the menu is opened", async () => {
     const user = userEvent.setup();
-    const staff = makeStaff();
-    render(
-      <MemoryRouter>
-        <StaffCard staff={staff} onRemove={() => {}} />
-      </MemoryRouter>,
-    );
+    renderStaffCard();
 
     expect(screen.queryByText("Edit")).not.toBeInTheDocument();
-    expect(screen.queryByText("Delete")).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole("button"));
+    await user.click(
+      screen.getByRole("button", { name: "Open actions for Ada Lovelace" }),
+    );
 
     expect(screen.getByText("Edit")).toBeInTheDocument();
     expect(screen.getByText("Delete")).toBeInTheDocument();

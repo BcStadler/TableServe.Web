@@ -53,6 +53,13 @@ function StaffCard({ staff, onRemove }: IStaffCardProps) {
         </Dropdown.Menu>
       </Dropdown>
       <div className="d-flex align-items-start gap-3">
+        <div
+          style={{ width: "3rem", height: "3rem" }}
+          className="d-flex bg-primary-subtle fs-5 text-secondary align-items-center justify-content-center rounded-circle"
+        >
+          {staff.firstName.substring(0, 1)}
+          {staff.lastName.substring(0, 1)}
+        </div>
         <div className="d-flex flex-column">
           <span className="fs-4 fw-medium">
             {staff.firstName} {staff.lastName}

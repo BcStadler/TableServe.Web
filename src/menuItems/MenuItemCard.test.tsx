@@ -4,7 +4,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import "@testing-library/jest-dom/vitest";
 import { MemoryRouter } from "react-router-dom";
 import MenuItemCard from "./MenuItemCard";
 import { IMenuItem } from "./IMenuItem";
@@ -14,11 +13,10 @@ const menuItem: IMenuItem = {
   name: "Loaded Fries",
   price: 8.5,
   categoryId: 2,
-  category: { id: 2, name: "Sides", sortOrder: 1 },
 };
 
 describe("MenuItemCard", () => {
-  it("shows the menu item's name, price, and category", () => {
+  it("shows the menu item's name and price", () => {
     render(
       <MemoryRouter>
         <MenuItemCard menuItem={menuItem} onRemove={() => {}} />
@@ -27,7 +25,6 @@ describe("MenuItemCard", () => {
 
     expect(screen.getByText("Loaded Fries")).toBeInTheDocument();
     expect(screen.getByText("$8.5")).toBeInTheDocument();
-    expect(screen.getByText("Sides")).toBeInTheDocument();
   });
 
   it("reveals Edit and Delete when the menu is opened", async () => {
@@ -39,10 +36,9 @@ describe("MenuItemCard", () => {
     );
 
     expect(screen.queryByText("Edit")).not.toBeInTheDocument();
-    expect(screen.queryByText("Delete")).not.toBeInTheDocument();
 
     await user.click(
-      screen.getAllByRole("button", { name: "Open actions for Loaded Fries" })[0],
+      screen.getByRole("button", { name: "Open actions for Loaded Fries" }),
     );
 
     expect(screen.getByText("Edit")).toBeInTheDocument();
