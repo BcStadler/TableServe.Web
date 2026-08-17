@@ -13,6 +13,11 @@ const menuItem: IMenuItem = {
   name: "Loaded Fries",
   price: 8.5,
   categoryId: 2,
+  category: {
+    id: 2,
+    name: "Sides",
+    sortOrder: 1,
+  },
 };
 
 describe("MenuItemCard", () => {
